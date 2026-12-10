@@ -8,7 +8,7 @@ Run from this directory with Python 3.12 or newer. No third-party packages are r
 python app.py
 ```
 
-Open <http://127.0.0.1:8000>. Expand the portfolio mandate section to inspect the individual checks. Stop the app with Ctrl+C. Run `python app.py --export` to regenerate the [visible report](output/index.html) and [baseline data](output/baseline.json) without starting a server.
+Open <http://127.0.0.1:8000>. Select the baseline or locked cash-floor sensitivity and click **Run scenario** to recalculate the decision. Expand the downside cash forecast and portfolio mandate sections to inspect the evidence. Stop the app with Ctrl+C. Run `python app.py --export` to regenerate the [visible report](output/index.html) and [baseline data](output/baseline.json) without starting a server.
 
 The app replays the September 1, 2026 decision. It uses the saved Project 1 Intel model and inputs and the Labs 13–14 Meridian mandate code. The copy of the mandate accepts a proposal-specific holdings list. The hypothetical proposal moves one percentage point from diversified equity into Intel. The proposed portfolio holds a 14% eligible reserve against the course mandate's 3% minimum. The issuer cap applies to direct exposure.
 

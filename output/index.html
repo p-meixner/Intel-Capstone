@@ -5,10 +5,14 @@
 body { font: 1rem/1.6 system-ui, sans-serif; max-width: 54rem; margin: 3rem auto; padding: 0 1.25rem; color: #17243a; }
 table { border-collapse: collapse; width: 100%; }
 td, th { text-align: left; border-bottom: 1px solid #ccd6e3; padding: .55rem; }
+form { background: #eaf1fa; padding: 1rem; border-radius: .5rem; }
+select, button { font: inherit; padding: .35rem; margin: .15rem; }
+summary { cursor: pointer; }
 </style>
 <main>
 <h1>Intel committee decision</h1>
 <p>NASDAQ: INTC common stock · Historical replay as of 2026-09-01 · 12–24 month monitoring horizon</p>
+<p>Saved baseline with a $5,000 million cash floor.</p>
 <p><strong>Defer initiation.</strong> Direct weight 0%.
 Proposed direct weight 1%.</p>
 <p><strong>System decision.</strong> Revise before decision use.</p>
@@ -16,8 +20,13 @@ Proposed direct weight 1%.</p>
 <p>Saved close $88.97 per share.</p>
 <table><thead><tr><th scope="col">Scenario</th><th scope="col">Value per share</th><th scope="col">Maximum funding gap</th></tr></thead>
 <tbody><tr><th scope='row'>Low</th><td>$0.00</td><td>$5,206.70 million</td></tr><tr><th scope='row'>Base</th><td>$4.49</td><td>$0.00 million</td></tr><tr><th scope='row'>High</th><td>$15.21</td><td>$0.00 million</td></tr></tbody></table>
+<details><summary>Inspect downside cash forecast</summary>
+<table><thead><tr><th scope="col">Period</th><th scope="col">Cash (USD millions)</th>
+<th scope="col">Funding gap (USD millions)</th></tr></thead>
+<tbody><tr><th scope='row'>2026 remaining stub</th><td>7,255.26</td><td>0.00</td></tr><tr><th scope='row'>FY2027</th><td>5,000.00</td><td>0.00</td></tr><tr><th scope='row'>FY2028</th><td>5,000.00</td><td>0.00</td></tr><tr><th scope='row'>FY2029</th><td>5,000.00</td><td>0.00</td></tr><tr><th scope='row'>FY2030</th><td>1,922.93</td><td>3,077.07</td></tr><tr><th scope='row'>FY2031</th><td>-206.70</td><td>5,206.70</td></tr></tbody></table>
+</details>
 <h2>Decision gates</h2><ul><li>Price at or below base valuation — Fail</li><li>Downside cash floor maintained — Fail</li><li>Portfolio mandate — Pass</li></ul>
 <details><summary>Portfolio mandate checks</summary><ul><li>Weights sum to 100 — 100.00% (Pass)</li><li>Long-only (lowest weight) — 0.00% (Pass)</li><li>Reserve &gt;= 3.0% — 14.00% (Pass)</li><li>Redeemable in 5 days &gt;= 90.0% — 100.00% (Pass)</li><li>Largest single company &lt;= 8.0% — 1.00% (Pass)</li></ul></details>
 <h2>AI committee challenge</h2><p>The downside funding gap could be overstated if committed liquidity can be drawn before cash breaches the floor. Establishing that liquidity could remove a barrier to advancing the proposal.</p><p><strong>Analyst follow-up.</strong> Reconcile available facilities with the dated filings and build a period by period liquidity schedule that reflects draw conditions, repayment and debt service.</p><p>Evidence fields: downside_funding_gap.</p>
-<p><a href="baseline.json">Download baseline results</a></p>
+<p><a href="baseline.json">Download baseline results</a> · <a href="cash-floor-test.json">Download locked comparison</a></p>
 </main></html>

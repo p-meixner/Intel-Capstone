@@ -2,18 +2,118 @@
   "security": "NASDAQ: INTC common stock",
   "as_of": "2026-09-01",
   "close_usd_per_share": 88.97,
+  "cash_floor_usd_millions": 5000,
   "cases": {
     "low": {
       "value_usd_per_share": 0,
-      "funding_gap_usd_millions": 5206.698889864085
+      "funding_gap_usd_millions": 5206.698889864085,
+      "peak_forecast_period": "FY2031",
+      "forecast_cash": [
+        {
+          "period": "2026 remaining stub",
+          "cash_usd_millions": 7255.263722413875,
+          "funding_gap_usd_millions": 0
+        },
+        {
+          "period": "FY2027",
+          "cash_usd_millions": 4999.999999999999,
+          "funding_gap_usd_millions": 9.094947017729282e-13
+        },
+        {
+          "period": "FY2028",
+          "cash_usd_millions": 5000.0,
+          "funding_gap_usd_millions": 0
+        },
+        {
+          "period": "FY2029",
+          "cash_usd_millions": 5000.0,
+          "funding_gap_usd_millions": 0
+        },
+        {
+          "period": "FY2030",
+          "cash_usd_millions": 1922.9282057650134,
+          "funding_gap_usd_millions": 3077.0717942349866
+        },
+        {
+          "period": "FY2031",
+          "cash_usd_millions": -206.69888986408478,
+          "funding_gap_usd_millions": 5206.698889864085
+        }
+      ]
     },
     "base": {
       "value_usd_per_share": 4.48938807285757,
-      "funding_gap_usd_millions": 1.8189894035458565e-12
+      "funding_gap_usd_millions": 1.8189894035458565e-12,
+      "peak_forecast_period": "FY2028",
+      "forecast_cash": [
+        {
+          "period": "2026 remaining stub",
+          "cash_usd_millions": 9867.613977616089,
+          "funding_gap_usd_millions": 0
+        },
+        {
+          "period": "FY2027",
+          "cash_usd_millions": 5989.510557237641,
+          "funding_gap_usd_millions": 0
+        },
+        {
+          "period": "FY2028",
+          "cash_usd_millions": 4999.999999999998,
+          "funding_gap_usd_millions": 1.8189894035458565e-12
+        },
+        {
+          "period": "FY2029",
+          "cash_usd_millions": 5000.000000000002,
+          "funding_gap_usd_millions": 0
+        },
+        {
+          "period": "FY2030",
+          "cash_usd_millions": 6319.091423352022,
+          "funding_gap_usd_millions": 0
+        },
+        {
+          "period": "FY2031",
+          "cash_usd_millions": 8776.353494848443,
+          "funding_gap_usd_millions": 0
+        }
+      ]
     },
     "high": {
       "value_usd_per_share": 15.206477246793453,
-      "funding_gap_usd_millions": 0
+      "funding_gap_usd_millions": 0,
+      "peak_forecast_period": "2026 remaining stub",
+      "forecast_cash": [
+        {
+          "period": "2026 remaining stub",
+          "cash_usd_millions": 10460.05255780191,
+          "funding_gap_usd_millions": 0
+        },
+        {
+          "period": "FY2027",
+          "cash_usd_millions": 6943.773613481163,
+          "funding_gap_usd_millions": 0
+        },
+        {
+          "period": "FY2028",
+          "cash_usd_millions": 5283.648528799132,
+          "funding_gap_usd_millions": 0
+        },
+        {
+          "period": "FY2029",
+          "cash_usd_millions": 6496.82482382986,
+          "funding_gap_usd_millions": 0
+        },
+        {
+          "period": "FY2030",
+          "cash_usd_millions": 10332.977805597247,
+          "funding_gap_usd_millions": 0
+        },
+        {
+          "period": "FY2031",
+          "cash_usd_millions": 16557.256393919146,
+          "funding_gap_usd_millions": 0
+        }
+      ]
     }
   },
   "valuation_pass": false,
