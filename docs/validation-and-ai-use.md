@@ -4,6 +4,11 @@ The baseline is a historical replay with a September 1, 2026 decision date. The
 Project 1 inputs include USD millions for the corporate forecast, USD per share
 for the saved close and intrinsic value, and decimal rates. The portfolio uses
 percentage weights and synthetic policy assumptions from the Meridian lab.
+The [Project 1 evidence ledger](../evidence/project1-evidence-ledger.md) maps
+historical facts and the saved close to original source locations. The
+[assumption record](../evidence/project1-assumption-challenges.md) distinguishes
+judgment inputs from observations. The app uses the saved inputs without
+refreshing later market or financial data.
 
 ## Baseline evidence
 
@@ -28,7 +33,27 @@ issuer exposure and relies on the classroom liquidity assumptions.
 | AI guard fixtures | Accept valid structure, reject a mismatched evidence ID and a numeric assertion in free text | Passed |
 | Local HTTP smoke check | App returns HTTP 200 and renders the deferral action | Passed |
 
-The date check is a refusal fixture. The independent README-only cold run is pending.
+The date check is a refusal fixture.
+
+## README cold run
+
+On December 10, 2026, Codex copied the source and evidence into a fresh Windows
+temporary directory using Python 3.12.14 and excluded all prebuilt outputs.
+The README command `python app.py` served the page at
+`http://127.0.0.1:8000/` with HTTP 200. The deferral and captured AI follow-up
+were visible. Running `python cash_floor_test.py` also succeeded. Both JSON
+outputs matched the frozen copies byte for byte. Elapsed time was 0.52 seconds
+for startup, HTTP verification and sensitivity reproduction in this run. The
+clean-copy run encountered no setup failure. A separate human reviewer and
+second machine have yet to confirm the README.
+
+## Three priority failure modes
+
+| Failure | Why it matters | Decisive check and response |
+| --- | --- | --- |
+| Stale or mismatched valuation and close | Could change whether price is supported | Corporate analyst reconciles date and price basis before rerunning both screens. Block decision output on a mismatched date. |
+| Incomplete financing assumptions | Could reverse the funding screen and change the equity bridge | Corporate analyst verifies facilities and terms, then models draws and costs. Keep system approval on hold until reviewed. |
+| Indirect exposure or unrealistic liquidity | Could overturn portfolio admissibility | Risk owner verifies underlying holdings, aggregation and stress liquidity. Keep the proposed weight at zero until the policy screen is supportable. |
 
 ## AI use and challenge protocol
 
@@ -52,8 +77,26 @@ resolved or carried forward as an explicit condition of system use.
    the committee decision. Passing the structural guard does not verify the
    review's reasoning.
 
-The manual route applies if the Purdue API attempt fails. Record that failure
-when using the manual route. A live response and its disposition are pending.
+### Executed manual review
+
+On December 10, 2026, `python app.py --export --purdue-model gpt-oss:120b`
+stopped before network transmission because this session did not have a Purdue
+API credential. The Purdue account and key requirements are documented by
+[RCAC](https://docs.rcac.purdue.edu/services/genai/api/). The manual fallback used
+OpenAI Codex in this workspace session. The exact underlying model revision
+was not exposed. See the [exact prompt](../evidence/manual-prompt.txt) and
+[raw generated reply](../evidence/manual-response.json).
+
+**Guard result and effective challenge.** The raw output passed the structure
+and evidence-ID checks. The cited evidence establishes a modeled gap. It says
+nothing about unused committed credit. The possible liquidity remedy is
+therefore accepted only as a diligence question. Before treating it as a funding
+improvement, verify the size, timing, conditions, covenants and ability to draw.
+Recalculate financing costs and the claims bridge, then retest the valuation
+gate separately. Closing the funding gap alone leaves the valuation screen
+failed. System approval remains `Revise`; the follow-up is an explicit
+condition in the committee memo. The student should confirm this disposition
+before recording Video 1.
 
 ## Locked Changed-Input Record
 

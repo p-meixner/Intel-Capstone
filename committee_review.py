@@ -2,10 +2,14 @@
 
 import argparse
 import json
+import os
 from pathlib import Path
+from urllib.error import URLError
+from urllib.request import Request, urlopen
 
 
 ROOT = Path(__file__).resolve().parent
+ENDPOINT = "https://genai.rcac.purdue.edu/api/chat/completions"
 REVIEW_ITEMS = {
     "valuation": ("saved_close", "base_value"),
     "funding": ("downside_funding_gap",),
@@ -66,6 +70,28 @@ def validate_review(review):
         if any(character.isnumeric() for character in value):
             raise ValueError(f"{field} contains a numeric claim. Use the supplied evidence fields for figures.")
     return review
+
+
+def request_review(exact_prompt, model):
+    key = os.environ.get("GENAI_API_KEY")
+    if not key:
+        raise ValueError("Purdue API unavailable in this session: GENAI_API_KEY is not set.")
+    body = {
+        "model": model,
+        "messages": [{"role": "user", "content": exact_prompt}],
+        "stream": False,
+    }
+    request = Request(
+        ENDPOINT,
+        data=json.dumps(body).encode("utf-8"),
+        headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+    )
+    try:
+        with urlopen(request, timeout=60) as response:
+            payload = json.load(response)
+        return payload["choices"][0]["message"]["content"]
+    except (URLError, TimeoutError, KeyError, IndexError, TypeError, ValueError) as error:
+        raise ValueError(f"Purdue API review failed ({type(error).__name__}).") from error
 
 
 def main():

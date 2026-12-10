@@ -1,0 +1,15 @@
+item,required,location_or_url,title,duration_or_as_of,timestamp_index,access_checked,frozen_or_commit_id,notes
+Repository,yes,https://github.com/p-meixner/Intel-Capstone,Intel direct-equity capstone,,,pending instructor check,,
+README,yes,https://github.com/p-meixner/Intel-Capstone/blob/main/README.md,Cold-start instructions,,,pending instructor check,,
+Visible executed output,yes,https://github.com/p-meixner/Intel-Capstone/blob/main/output/baseline.json,Baseline results,2026-09-01,,pending instructor check,,
+Decision memo,yes,https://github.com/p-meixner/Intel-Capstone/blob/main/docs/decision-memo.md,Intel committee decision,,,pending instructor check,,
+Validation and AI use,yes,https://github.com/p-meixner/Intel-Capstone/blob/main/docs/validation-and-ai-use.md,Validation and AI use,,,pending instructor check,,
+Locked Changed-Input Record,yes,https://github.com/p-meixner/Intel-Capstone/commit/f1c732c8839e3180f5fc9c1b8b16b2d9fe5f836b,Pre-run student prediction,2026-12-10,,push confirmed,f1c732c,Results recorded in validation
+AI component,yes,https://github.com/p-meixner/Intel-Capstone/blob/main/committee_review.py,request_review and validate_review,,,pending instructor check,,
+Launch-post draft,yes,https://github.com/p-meixner/Intel-Capstone/blob/main/docs/launch-post.md,Why a portfolio pass did not make Intel a buy,,,pending instructor check,,
+Video 1,yes,,How I built the capstone with AI,,,pending recording,,Maximum 6:00
+Transcript Video 1,yes,,Corrected Video 1 transcript,,,pending recording,,
+Video 2,yes,,Technical overview and validation,,,pending recording,,Maximum 10:00
+Transcript Video 2,yes,,Corrected Video 2 transcript,,,pending recording,,
+Video 3,yes,,Committee presentation,,,pending recording,,Maximum 8:00
+Transcript Video 3,yes,,Corrected Video 3 transcript,,,pending recording,,

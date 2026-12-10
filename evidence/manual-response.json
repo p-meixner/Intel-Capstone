@@ -1,0 +1,6 @@
+{
+  "focus": "funding",
+  "evidence_ids": ["downside_funding_gap"],
+  "concern": "The downside funding gap could be overstated if committed liquidity can be drawn before cash breaches the floor. Establishing that liquidity could remove a barrier to advancing the proposal.",
+  "next_check": "Reconcile available facilities with the dated filings and build a period by period liquidity schedule that reflects draw conditions, repayment and debt service."
+}

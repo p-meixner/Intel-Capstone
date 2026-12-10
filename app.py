@@ -8,6 +8,7 @@ import json
 import math
 from pathlib import Path
 
+import committee_review
 import intel_model
 import mandate
 
@@ -81,6 +82,15 @@ def write_output(result):
         f"<li>{html.escape(label)} — {value:.2f}% ({'Pass' if passed else 'Fail'})</li>"
         for label, value, passed in result["mandate_checks"]
     )
+    review = result.get("ai_review")
+    if review:
+        review_html = (
+            f"<p>{html.escape(review['concern'])}</p>"
+            f"<p><strong>Analyst follow-up.</strong> {html.escape(review['next_check'])}</p>"
+            f"<p>Evidence fields: {html.escape(', '.join(review['evidence_ids']))}.</p>"
+        )
+    else:
+        review_html = "<p>Review pending. System approval remains on hold.</p>"
     page = f"""<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Intel committee decision</title>
@@ -101,6 +111,7 @@ Proposed direct weight {result['candidate_direct_weight_pct']}%.</p>
 <tbody>{''.join(rows)}</tbody></table>
 <h2>Decision gates</h2><ul>{gate_items}</ul>
 <details><summary>Portfolio mandate checks</summary><ul>{mandate_items}</ul></details>
+<h2>AI committee challenge</h2>{review_html}
 <p><a href="baseline.json">Download baseline results</a></p>
 </main></html>
 """
@@ -111,8 +122,27 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--export", action="store_true", help="Write the dated baseline without serving it.")
     parser.add_argument("--port", type=int, default=8000)
+    review_source = parser.add_mutually_exclusive_group()
+    review_source.add_argument("--purdue-model", help="Request a live challenge from the named Purdue model.")
+    review_source.add_argument("--review-file", type=Path, help="Load a manually captured review.")
     args = parser.parse_args()
-    write_output(assess(intel_model.load_inputs()))
+    result = assess(intel_model.load_inputs())
+    try:
+        if args.purdue_model:
+            exact_prompt = committee_review.prompt(committee_review.evidence(result))
+            raw = committee_review.request_review(exact_prompt, args.purdue_model)
+            evidence_dir = ROOT / "evidence"
+            evidence_dir.mkdir(exist_ok=True)
+            (evidence_dir / "live-prompt.txt").write_text(exact_prompt, encoding="utf-8")
+            (evidence_dir / "live-response.txt").write_text(raw, encoding="utf-8")
+            result["ai_review"] = committee_review.validate_review(json.loads(raw))
+        else:
+            review_file = args.review_file or ROOT / "evidence" / "manual-response.json"
+            raw = review_file.read_text(encoding="utf-8-sig")
+            result["ai_review"] = committee_review.validate_review(json.loads(raw))
+    except (OSError, ValueError) as error:
+        parser.exit(1, f"Review unavailable: {error}\n")
+    write_output(result)
     if not args.export:
         handler = partial(SimpleHTTPRequestHandler, directory=ROOT / "output")
         with ThreadingHTTPServer(("127.0.0.1", args.port), handler) as server:

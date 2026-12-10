@@ -1,0 +1,49 @@
+Act as a skeptical reviewer for a hypothetical investment committee. Using only the dated evidence below, identify the single most important unresolved assumption that could reverse the screening result. Explain how it affects the committee's decision and propose a specific check the committee can ask an analyst to perform. Do not provide a trade, price target, forecast, or new factual claim. Return one JSON object with exactly four keys: focus, evidence_ids, concern, next_check. Choose focus from valuation, funding, or mandate. Use exactly the corresponding evidence identifiers: valuation uses saved_close and base_value; funding uses downside_funding_gap; mandate uses proposed_weight and mandate_checks. Supply plain text in concern and next_check without numeric figures.
+
+{
+  "security": "NASDAQ: INTC common stock",
+  "as_of": "2026-09-01",
+  "saved_close": {
+    "amount": 88.97,
+    "unit": "USD/share"
+  },
+  "base_value": {
+    "amount": 4.48938807285757,
+    "unit": "USD/share"
+  },
+  "downside_funding_gap": {
+    "amount": 5206.698889864085,
+    "unit": "USD millions"
+  },
+  "proposed_weight": {
+    "amount": 1,
+    "unit": "percent"
+  },
+  "mandate_checks": [
+    [
+      "Weights sum to 100",
+      100,
+      true
+    ],
+    [
+      "Long-only (lowest weight)",
+      0,
+      true
+    ],
+    [
+      "Reserve >= 3.0%",
+      14,
+      true
+    ],
+    [
+      "Redeemable in 5 days >= 90.0%",
+      100,
+      true
+    ],
+    [
+      "Largest single company <= 8.0%",
+      1.0,
+      true
+    ]
+  ]
+}
