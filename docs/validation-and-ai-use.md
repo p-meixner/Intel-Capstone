@@ -28,8 +28,7 @@ issuer exposure and relies on the classroom liquidity assumptions.
 | AI guard fixtures | Accept valid structure, reject a mismatched evidence ID and a numeric assertion in free text | Passed |
 | Local HTTP smoke check | App returns HTTP 200 and renders the deferral action | Passed |
 
-The date check is a refusal fixture. The locked financial sensitivity and the
-independent README-only cold run are pending.
+The date check is a refusal fixture. The independent README-only cold run is pending.
 
 ## AI use and challenge protocol
 
@@ -71,3 +70,29 @@ Input change: Raise Intel’s minimum cash floor from $5 billion to $6 billion. 
 3. I predict the proposed 1% Intel position will pass the portfolio mandate checks because changing Intel’s minimum cash floor does not change the portfolio’s proposed holdings or its rules.
 
 4. I predict the app will defer the purchase and keep Intel at 0% because even though the proposed 1% position still passes the portfolio mandate checks, Intel fails the downside funding check. Increasing the cash floor only makes the original funding issue worse.
+
+### Observed result
+
+The prediction was [committed to GitHub before the changed run](https://github.com/p-meixner/Intel-Capstone/commit/f1c732c8839e3180f5fc9c1b8b16b2d9fe5f836b).
+Reproduce from the repository root with `python cash_floor_test.py`.
+The script compares two runs of the same dated inputs and replaces only
+`minimum_cash` from USD 5,000 million to USD 6,000 million. See the
+[executed comparison](../output/cash-floor-test.json).
+
+| Measure | Baseline | Changed | Compared with prediction |
+| --- | --- | --- | --- |
+| Peak downside funding gap | USD 5,206.70 million | USD 6,206.70 million | Increased as predicted |
+| Downside funding check | Fail | Fail | Matched |
+| Mandate check for the proposed 1% weight | Pass | Pass | Matched |
+| Investment action and direct weight | Defer, 0% | Defer, 0% | Matched |
+| Base intrinsic value | USD 4.49/share | USD 4.30/share | Additional observed effect |
+
+The direction and decision matched. The predicted explanation assumed projected
+cash would stay the same. The model actually sells available short-term
+investments to meet the higher floor, changing projected downside cash in
+FY2027–FY2029. By FY2031 both cases reach the same projected cash balance of
+negative USD 206.70 million. That is a modeled financing shortfall, with the
+higher floor increasing the peak gap by USD 1,000 million. The higher floor also
+reduces excess cash counted in the equity bridge by USD 1,000 million, lowering
+base and high intrinsic value by about USD 0.19 per share. The valuation check
+continues to fail and the portfolio inputs remain the same.
