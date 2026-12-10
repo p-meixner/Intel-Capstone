@@ -1,0 +1,53 @@
+{
+  "security": "NASDAQ: INTC common stock",
+  "as_of": "2026-09-01",
+  "close_usd_per_share": 88.97,
+  "cases": {
+    "low": {
+      "value_usd_per_share": 0,
+      "funding_gap_usd_millions": 5206.698889864085
+    },
+    "base": {
+      "value_usd_per_share": 4.48938807285757,
+      "funding_gap_usd_millions": 1.8189894035458565e-12
+    },
+    "high": {
+      "value_usd_per_share": 15.206477246793453,
+      "funding_gap_usd_millions": 0
+    }
+  },
+  "valuation_pass": false,
+  "downside_funding_pass": false,
+  "mandate_pass": true,
+  "mandate_checks": [
+    [
+      "Weights sum to 100",
+      100,
+      true
+    ],
+    [
+      "Long-only (lowest weight)",
+      0,
+      true
+    ],
+    [
+      "Reserve >= 3.0%",
+      14,
+      true
+    ],
+    [
+      "Redeemable in 5 days >= 90.0%",
+      100,
+      true
+    ],
+    [
+      "Largest single company <= 8.0%",
+      1.0,
+      true
+    ]
+  ],
+  "candidate_direct_weight_pct": 1,
+  "decision_direct_weight_pct": 0,
+  "investment_action": "Defer initiation",
+  "system_action": "Revise before decision use"
+}

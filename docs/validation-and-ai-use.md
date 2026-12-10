@@ -1,0 +1,73 @@
+# Validation and AI use
+
+The baseline is a historical replay with a September 1, 2026 decision date. The
+Project 1 inputs include USD millions for the corporate forecast, USD per share
+for the saved close and intrinsic value, and decimal rates. The portfolio uses
+percentage weights and synthetic policy assumptions from the Meridian lab.
+
+## Baseline evidence
+
+| Claim | Source and transformation | Result | Decision use |
+| --- | --- | --- | --- |
+| Intel close exceeds base intrinsic value | Project 1 saved close compared with FCFF equity value divided by diluted shares | USD 88.97 versus USD 4.49 per share | The valuation screen fails |
+| Downside financing needs exceed the modeled cash cushion | Maximum shortfall below the USD 5 billion cash floor across the downside forecast | USD 5,206.70 million | The funding screen fails |
+| The candidate passes the modeled portfolio constraints | Shift one percentage point of diversified equity to direct INTC; apply Meridian checks | 14% reserve, 100% five-day liquidity, 1% largest direct issuer | The portfolio screen passes |
+
+The USD 0.00 low-case value is the model's equity-value floor. It does not
+establish that all future equity outcomes are worthless. The dated screening
+values do not support a present-day trade. The mandate check omits indirect
+issuer exposure and relies on the classroom liquidity assumptions.
+
+## Checks run
+
+| Check | Expected | Observed |
+| --- | --- | --- |
+| Known answer for reserve minimum | Four USD 0.75 million distributions divided by USD 100 million gives 3% | Passed |
+| Cross-component contradiction | A mandate-compliant 1% proposal stays at 0% when valuation and funding fail | Passed |
+| Handoff failure fixture | A September 2 valuation date must be refused against the September 1 proposal before evaluating scenarios | Passed |
+| AI guard fixtures | Accept valid structure, reject a mismatched evidence ID and a numeric assertion in free text | Passed |
+| Local HTTP smoke check | App returns HTTP 200 and renders the deferral action | Passed |
+
+The date check is a refusal fixture. The locked financial sensitivity and the
+independent README-only cold run are pending.
+
+## AI use and challenge protocol
+
+OpenAI Codex assisted with scope, implementation, and drafting. The student
+reviews the analysis and owns the final decision. Record the exposed model and
+interaction date for each material use as the submission is finalized.
+
+The AI review must surface a decision-sensitive assumption and propose an
+evidence check. The accepted check belongs in the committee packet and must be
+resolved or carried forward as an explicit condition of system use.
+
+1. Generate the exact prompt from the baseline with
+   `python committee_review.py`. Save the prompt and unedited model output
+   with the tool, exposed model, and interaction date.
+2. Save the raw JSON reply and run
+   `python committee_review.py --review path/to/reply.json`. Preserve a rejected
+   reply and its error if the guard rejects it.
+3. Check whether the cited items support the concern, whether its proposed
+   check is actionable, and whether it introduces an unsupported factual claim.
+   Record the student's challenge, correction, or rejection and why it affects
+   the committee decision. Passing the structural guard does not verify the
+   review's reasoning.
+
+The manual route applies if the Purdue API attempt fails. Record that failure
+when using the manual route. A live response and its disposition are pending.
+
+## Locked Changed-Input Record
+
+### Locked Changed-Input Prediction
+
+Date and time: December 10, 2026, 6:26 PM
+
+Input change: Raise Intel’s minimum cash floor from $5 billion to $6 billion. Keep all other model inputs, the proposed 1% Intel position, and the portfolio rules the same.
+
+1. I predict Intel’s downside funding gap will increase because Intel is now required to keep more cash on hand while its projected cash remains the same.
+
+2. I predict Intel will fail the downside funding check because it already failed with a $5 billion cash floor, and increasing it to $6 billion makes the requirement even harder to meet.
+
+3. I predict the proposed 1% Intel position will pass the portfolio mandate checks because changing Intel’s minimum cash floor does not change the portfolio’s proposed holdings or its rules.
+
+4. I predict the app will defer the purchase and keep Intel at 0% because even though the proposed 1% position still passes the portfolio mandate checks, Intel fails the downside funding check. Increasing the cash floor only makes the original funding issue worse.

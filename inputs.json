@@ -1,0 +1,30 @@
+{
+  "valuation_date": "2026-09-01",
+  "price": 88.97,
+  "basic_shares": 5044,
+  "escrow_shares": 143,
+  "award_shares": 70,
+  "risk_free": 0.0479,
+  "beta": 1.5,
+  "equity_risk_premium": 0.05,
+  "debt_cost": 0.065,
+  "tax_rate": 0.21,
+  "minimum_cash": 5000,
+  "nci_value": 15601,
+  "other_claims": 5000,
+  "equity_investments": 8410,
+  "historical": {
+    "FY2025": {"revenue":52853,"cost_of_sales":34478,"rd":13774,"sga":4624,"restructuring":2191,"ebit":-2214,"net_income":26,"parent_net_income":-267,"assets":211429,"cash":14265,"investments":23151,"receivables":3839,"inventory":11618,"ppe":105414,"payables":9882,"debt":46585,"other_liabilities":28602,"parent_equity":114281,"nci":12079,"cfo":9697,"cfi":-14821,"cff":11587,"opening_total_cash":8249,"closing_total_cash":14712,"restricted_cash":447,"capex_investing":14646,"capex_financing":3026,"depreciation":10757},
+    "H12026": {"revenue":29705,"cost_of_sales":17849,"rd":6743,"sga":2213,"restructuring":4240,"ebit":-1340,"net_income":-15129,"assets":202439,"cash":12874,"investments":16853,"receivables":4033,"inventory":12492,"ppe":105741,"intangibles":2545,"payables":8756,"debt":50537,"other_liabilities":40003,"parent_equity":87542,"nci":15601,"cfo":8102,"cfi":-669,"cff":-8548,"opening_total_cash":14712,"closing_total_cash":13597,"restricted_cash":723,"capex_investing":6192,"capex_financing":1423,"finance_lease_payments":832,"depreciation":5891,"amortization":469,"escrow_derivative":15600}
+  },
+  "cases": {
+    "low": {"name":"Recovery stalls; fabs remain costly","h2_revenue":30600,"growth":[0.00,0.02,0.03,0.03,0.03],"gross_margin":[0.38,0.38,0.39,0.40,0.41,0.42],"rd_ratio":[0.23,0.23,0.23,0.23,0.22,0.22],"sga_ratio":0.08,"capex":[18000,19000,19000,18000,18000,18000],"inventory_days":140,"receivable_days":30,"payable_days":85,"wacc_shift":0.02,"terminal_growth":0.015},
+    "base": {"name":"Measured product and manufacturing recovery","h2_revenue":32600,"growth":[0.08,0.06,0.05,0.04,0.03],"gross_margin":[0.41,0.42,0.44,0.45,0.46,0.46],"rd_ratio":[0.225,0.22,0.215,0.21,0.205,0.20],"sga_ratio":0.075,"capex":[18000,18000,18000,18000,18000,18000],"inventory_days":125,"receivable_days":25,"payable_days":85,"wacc_shift":0.00,"terminal_growth":0.025},
+    "high": {"name":"Faster server demand and factory utilization","h2_revenue":34600,"growth":[0.12,0.10,0.08,0.06,0.05],"gross_margin":[0.43,0.46,0.48,0.50,0.51,0.52],"rd_ratio":[0.22,0.215,0.21,0.205,0.20,0.20],"sga_ratio":0.07,"capex":[20000,21000,22000,22000,22000,22000],"inventory_days":115,"receivable_days":24,"payable_days":85,"wacc_shift":-0.01,"terminal_growth":0.03}
+  },
+  "peers": [
+    {"ticker":"INTC","price":88.97,"shares":4994,"cash_and_st":37416,"debt":46585,"nci":12079,"other_claims":2700,"nonoperating_investments":8512,"revenue":52853,"eps":-0.06,"fiscal_end":"2025-12-27"},
+    {"ticker":"AMD","price":459.61,"shares":1630,"cash_and_st":10552,"debt":3222,"nci":0,"other_claims":0,"nonoperating_investments":0,"revenue":34639,"eps":2.65,"fiscal_end":"2025-12-27"},
+    {"ticker":"NVDA","price":217.44,"shares":24304,"cash_and_st":62556,"debt":8468,"nci":0,"other_claims":0,"nonoperating_investments":22251,"revenue":215938,"eps":4.90,"fiscal_end":"2026-01-25"}
+  ]
+}
