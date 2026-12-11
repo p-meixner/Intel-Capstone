@@ -18,4 +18,4 @@ See the [design](design.md) for the intended user, data exchange, and validation
 
 See the [decision memo](docs/decision-memo.md) and the [validation record](docs/validation-and-ai-use.md) for the committee recommendation and the AI review protocol.
 
-The baseline displays the captured manual AI review and its follow-up. To request a current review, set `GENAI_API_KEY` securely in your environment and run `python app.py --purdue-model gpt-oss:120b`, substituting a model available to your account. The recorded output is structurally validated before display. The analyst must verify the meaning and evidence before acting on it.
+The baseline displays the captured manual AI review and its follow-up. To request a current review, set `GENAI_API_KEY` securely in your environment and run `python app.py --purdue-model gpt-oss:120b`, substituting a model available to your account. See [.env.example](.env.example) for the optional variable. The recorded output is structurally validated before display. The analyst must verify the meaning and evidence before acting on it.
