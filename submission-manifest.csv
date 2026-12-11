@@ -7,9 +7,9 @@ Validation and AI use,yes,https://github.com/p-meixner/Intel-Capstone/blob/main/
 Locked Changed-Input Record,yes,https://github.com/p-meixner/Intel-Capstone/commit/f1c732c8839e3180f5fc9c1b8b16b2d9fe5f836b,Pre-run student prediction,2026-12-10,,push confirmed,f1c732c,Results recorded in validation
 AI component,yes,https://github.com/p-meixner/Intel-Capstone/blob/main/committee_review.py,request_review and validate_review,,,pending instructor check,,
 Launch-post draft,yes,https://github.com/p-meixner/Intel-Capstone/blob/main/docs/launch-post.md,Why a portfolio pass did not make Intel a buy,,,pending instructor check,,
-Video 1,yes,,How I built the capstone with AI,,,pending recording,,Maximum 6:00
-Transcript Video 1,yes,,Corrected Video 1 transcript,,,pending recording,,
-Video 2,yes,,Technical overview and validation,,,pending recording,,Maximum 10:00
-Transcript Video 2,yes,,Corrected Video 2 transcript,,,pending recording,,
-Video 3,yes,,Committee presentation,,,pending recording,,Maximum 8:00
-Transcript Video 3,yes,,Corrected Video 3 transcript,,,pending recording,,
+Video 1,yes,https://youtu.be/JZsj-3F6lco,How I built the capstone with AI,,"0:05 opening; 1:06 AI prompt; 1:51 guard and challenge; 2:56 locked prediction",pending access check,,Maximum 6:00
+Transcript Video 1,yes,https://github.com/p-meixner/Intel-Capstone/blob/main/docs/transcript-video-1.txt,Corrected Video 1 transcript,,,pending instructor check,,YouTube caption correction pending
+Video 2,yes,https://youtu.be/8HAen1yeQzo,Technical overview and validation,4:07,"0:01 opening; 0:23 setup; 0:43 model and mandate; 1:31 baseline; 2:24 locked sensitivity; 3:41 AI review",pending access check,,Local MP4 duration rounded to nearest second
+Transcript Video 2,yes,https://github.com/p-meixner/Intel-Capstone/blob/main/docs/transcript-video-2.txt,Corrected Video 2 transcript,,,pending instructor check,,YouTube caption correction pending
+Video 3,yes,https://youtu.be/DMW8pyu1_Zg,Committee presentation,2:55,"0:00 live app and committee ask; 0:42 mandate and valuation; 1:29 sensitivity; 2:22 reversal conditions",pending access check,,Local MP4 duration rounded to nearest second
+Transcript Video 3,yes,https://github.com/p-meixner/Intel-Capstone/blob/main/docs/transcript-video-3.txt,Corrected Video 3 transcript,,,pending instructor check,,YouTube caption correction pending

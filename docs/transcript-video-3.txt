@@ -1,0 +1,21 @@
+Video 3 — Committee presentation
+Peter Meixner
+
+[0:00] Hello, I’m Peter Meixner. In this video, I’ll use the live app to show why I recommend deferring the Intel purchase and what the committee would need to see
+[0:08] before reconsidering. I used OpenAI Codex to help develop this analysis and generate a committee challenge. I own the analysis and the decision. This is
+[0:17] education, not investment advice. My request today is to defer a direct Intel position in the September 1, 2026 replay, keep direct exposure at
+[0:26] zero, and put Intel on a 12- to 24-month watchlist. I also recommend revising the system before approving it for decision use.
+[0:42] The candidate would move one percentage point from diversified equity into Intel. It meets the modeled portfolio rules. The reserve stays at 14% against
+[0:51] a 3% minimum. The direct Intel weight would be 1%. Company-level evidence changes the action.
+[1:00] The saved close was $88.97 per share. The modeled range was $0 to $15.21, with a base of $4.49.
+[1:10] The zero is an equity floor, and this range is conditional on the scenario assumptions. The downside also shows a funding gap of about $5.21 billion.
+[1:29] The downside sensitivity raised the minimum cash floor by $1 billion. The funding gap increased by
+[1:36] the same amount at its peak. The mandate still passed and the decision held.
+[1:42] Before reopening the trade, I would verify any committed financing, including draw timing, covenants, and
+[1:49] its effect on debt service and equity value. I would also ask the risk owner to validate the mandate and measure indirect issuer exposure. I would ask
+[1:58] the corporate analyst to own the financing review and the portfolio risk owner to report back on liquidity and indirect exposure.
+[2:07] Until we have that evidence and refresh the historical inputs, the system is suitable for discussion and reproduction of this case. My vote for decision use remains revise.
+[2:22] Bring the proposal back when the committee has current evidence on a common date, the price is at or below a defensible updated base value, the
+[2:30] downside maintains the approved cash floor, and the proposed weight passes the mandate. For the system, confirm the
+[2:37] draft thresholds and require a verified financing and exposure review before approving decision use. My requested
+[2:44] vote is zero direct exposure today for this replay, continued monitoring, and revision of the system. Thank you.

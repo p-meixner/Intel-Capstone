@@ -1,0 +1,22 @@
+Video 1 — How I built the capstone with AI
+Peter Meixner
+
+[0:05] Hello, I’m Peter Meixner. In this video, I’ll show how I built my Intel capstone app and how I checked an AI suggestion before using it in my analysis. I used
+[0:14] OpenAI Codex to help scope the project, implement the web app, and draft documentation. I also used Codex for a recorded committee challenge after
+[0:22] the Purdue API route was unavailable in the session. I own the analysis and the decision. This is education, not investment advice.
+[0:32] I wanted to see whether an Intel trade could satisfy both the company-level analysis and the portfolio’s rules. I reused my Project 1 Intel valuation
+[0:41] and the Meridian mandate checks from the course labs. I connected them through a proposal to move one percentage point from diversified equity into direct Intel exposure.
+[1:06] The code computes the three scenarios and mandate checks. The AI gets a small evidence packet with the dated price, base valuation, downside funding gap,
+[1:14] and proposed weight. I asked it to identify an unresolved assumption and give the committee a check it could assign.
+[1:27] The reply suggested investigating whether committed financing could be drawn before cash breaches the floor.
+[1:51] The guard checks that the output has the required fields, that the evidence IDs match the chosen topic, and that the
+[2:00] model has avoided numeric claims in free text. That is a structure check. When I
+[2:08] looked at the evidence, the gap did not establish that any such financing was available. The response became a diligence assignment. Verify facilities
+[2:17] and covenants, model timing and financing cost, then separately rerun the valuation test. Even if the cash problem
+[2:24] were resolved, the price screen would still need to pass. I checked the proposed follow-up against the decision gates. Even if committed financing were
+[2:33] verified and resolved the funding gap, I would still need a valuation that justified the price. That is why the AI response changes the diligence
+[2:40] assignment while the committee recommendation stays the same.
+[2:56] I wrote my changed-input prediction with AI off and committed it before the run.
+[3:00] Raising the cash floor increased the downside gap and left the action at zero direct exposure. The direction matched my prediction.
+[3:19] The cash path did change in some years because the model sold investments earlier. That is the detail I added to
+[3:26] the validation record after seeing the result. Thank you.

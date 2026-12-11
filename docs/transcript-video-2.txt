@@ -1,0 +1,30 @@
+Video 2 — Technical overview and validation
+Peter Meixner
+
+[0:01] Hello, I’m Peter Meixner. In this video, I’ll walk through how my Intel capstone app turns valuation and portfolio checks into a decision, then show what happened
+[0:10] when I raised the cash floor. I used OpenAI Codex to help build the app and document the tests. And I used it in the captured committee challenge. I own the
+[0:18] analysis and decision. This is education, not investment advice.
+[0:23] The baseline runs with Python 3.12 and the standard library. From the repository root, I run python app.py
+[0:30] and open the local address from the README.
+[0:43] The dated Project 1 inputs feed the low, base, and high cash flow forecasts.
+[0:56] The reused model discounts free cash flow, bridges enterprise value to common equity, and divides by diluted shares.
+[1:04] The app compares that per-share value with the saved close. It checks the downside peak cash shortfall separately.
+[1:15] For the mandate, I start with the course’s hypothetical portfolio and move one percentage point from diversified equity to Intel.
+[1:31] I compare the close of $88.97 with a base valuation of $4.49.
+[1:39] The downside funding gap is about $5.21 billion.
+[1:48] Both corporate screens fail.
+[1:51] The proposal passes the portfolio checks. The app therefore keeps direct exposure at zero.
+[2:07] The date mismatch test is separate. A September 2 valuation date is refused before the scenario logic runs.
+[2:24] I locked the prediction on GitHub before changing the cash floor from $5 billion to $6 billion.
+[2:36] The peak downside funding gap rose by $1 billion to about $6.21 billion.
+[2:43] The portfolio mandate and action held.
+[2:46] Some earlier cash balances increased because the model sells available short-term
+[2:53] investments to meet the floor. The higher floor also reduced excess cash in the equity bridge, lowering the base valuation to about $4.30
+[3:02] per share. The difference between cash and funding gap matters here. The app records the actual forecast cash by period
+[3:12] and measures the shortfall relative to the floor. In the last downside year, cash ended at the same level across both runs.
+[3:21] The higher floor then translated into a $1 billion larger gap. The investment side used the same proposed weight and
+[3:29] reserve assumptions in both runs. So it returned the same mandate result.
+[3:41] The app can request a Purdue review or replay the captured manual output.
+[3:46] Either route goes through the same structure and citation guard. The committee still needs to verify any proposed financing and rerun both gates.
+[3:53] The output is a historical replay.
+[3:59] The system recommendation is to revise before decision use. Thank you.
